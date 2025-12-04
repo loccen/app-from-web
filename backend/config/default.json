@@ -1,0 +1,8 @@
+{
+  "port": 3000,
+  "uploadsDir": "../uploads",
+  "buildsDir": "../builds",
+  "androidTemplateDir": "../android-template",
+  "configServerUrl": "http://localhost:3000/api/config",
+  "buildTimeout": 600000
+}

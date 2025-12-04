@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网站转APP平台 - Web to APK Builder</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="stars"></div>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="8" fill="url(#gradient)" />
+            <path
+              d="M12 20L18 26L28 14"
+              stroke="white"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>Web to APK</h1>
+        </div>
+        <p class="subtitle">将任何网站转换为精美的Android应用</p>
+      </header>
+
+      <div class="main-card">
+        <form id="apk-form">
+          <!-- 基本信息 -->
+          <section class="form-section">
+            <h2 class="section-title">
+              <span class="step-badge">1</span>
+              基本信息
+            </h2>
+
+            <div class="form-group">
+              <label for="website-url">
+                <span class="label-text">网站主页网址</span>
+                <span class="required">*</span>
+              </label>
+              <input
+                type="url"
+                id="website-url"
+                name="websiteUrl"
+                placeholder="https://example.com"
+                required
+              />
+              <small class="hint">输入您想要转换为APP的网站主页地址</small>
+            </div>
+
+            <div class="form-group">
+              <label for="app-name">
+                <span class="label-text">应用名称</span>
+                <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="app-name"
+                name="appName"
+                placeholder="我的应用"
+                required
+              />
+              <small class="hint">将显示在手机桌面的应用名称</small>
+            </div>
+          </section>
+
+          <!-- 应用资源 -->
+          <section class="form-section">
+            <h2 class="section-title">
+              <span class="step-badge">2</span>
+              应用资源
+            </h2>
+
+            <div class="upload-grid">
+              <div class="form-group">
+                <label>
+                  <span class="label-text">应用图标</span>
+                  <span class="required">*</span>
+                </label>
+                <div class="upload-area" id="icon-upload">
+                  <input
+                    type="file"
+                    id="icon-file"
+                    accept="image/png,image/jpeg"
+                    hidden
+                  />
+                  <div class="upload-content">
+                    <svg
+                      width="48"
+                      height="48"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                    >
+                      <path
+                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <p>点击或拖拽上传</p>
+                    <small>推荐 512x512 PNG</small>
+                  </div>
+                  <div class="preview" id="icon-preview"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span class="label-text">启动页图片</span>
+                  <span class="required">*</span>
+                </label>
+                <div class="upload-area" id="splash-upload">
+                  <input
+                    type="file"
+                    id="splash-file"
+                    accept="image/png,image/jpeg"
+                    hidden
+                  />
+                  <div class="upload-content">
+                    <svg
+                      width="48"
+                      height="48"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                    >
+                      <path
+                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <p>点击或拖拽上传</p>
+                    <small>推荐 1080x1920 PNG</small>
+                  </div>
+                  <div class="preview" id="splash-preview"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- APK配置 -->
+          <section class="form-section">
+            <h2 class="section-title">
+              <span class="step-badge">3</span>
+              APK配置
+            </h2>
+
+            <div class="form-group">
+              <label for="apk-size">
+                <span class="label-text">APK大小范围</span>
+                <span class="size-display" id="size-display"
+                  >10 MB - 15 MB</span
+                >
+              </label>
+              <div class="range-slider">
+                <input
+                  type="range"
+                  id="apk-size-min"
+                  min="5"
+                  max="50"
+                  value="10"
+                  step="1"
+                />
+                <input
+                  type="range"
+                  id="apk-size-max"
+                  min="5"
+                  max="50"
+                  value="15"
+                  step="1"
+                />
+              </div>
+              <div class="range-labels">
+                <span>5 MB</span>
+                <span>50 MB</span>
+              </div>
+              <small class="hint"
+                >设置APK安装包的大小范围，系统会自动填充到指定大小</small
+              >
+            </div>
+          </section>
+
+          <!-- 提交按钮 -->
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submit-btn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"
+                  stroke-width="2"
+                />
+                <path
+                  d="M9 12l2 2 4-4"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>生成APK</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 构建状态 -->
+      <div class="status-card" id="status-card" style="display: none">
+        <div class="status-header">
+          <h3>构建状态</h3>
+          <span class="status-badge" id="status-badge">准备中...</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="status-log" id="status-log">
+          <div class="log-item">等待开始...</div>
+        </div>
+        <div
+          class="download-section"
+          id="download-section"
+          style="display: none"
+        >
+          <button class="btn-download" id="download-btn">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path
+                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            下载APK
+          </button>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>© 2024 Web to APK Platform. 让每个网站都能成为应用。</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
