@@ -602,4 +602,88 @@ input[type="range"]::-moz-range-thumb {
   .section-title {
     font-size: 1.25rem;
   }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== 新增样式 ===== */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.optional {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* 折叠面板 */
+.section-toggle {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-icon {
+  margin-left: auto;
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.section-toggle.expanded .toggle-icon {
+  transform: rotate(180deg);
+}
+
+.advanced-content {
+  margin-top: var(--spacing-md);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* API格式提示 */
+.api-format-hint {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: var(--radius-sm);
+}
+
+.api-format-hint strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.api-format-hint pre {
+  background: rgba(0, 0, 0, 0.3);
+  padding: var(--spacing-xs);
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: var(--spacing-xs) 0;
+}
+
+.api-format-hint code {
+  color: #a5d6ff;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+}
+
+.api-format-hint small {
+  color: var(--text-secondary);
 }

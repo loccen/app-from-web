@@ -65,16 +65,30 @@ app.post('/api/generate', upload.fields([
     { name: 'splash', maxCount: 1 }
 ]), async (req, res) => {
     try {
-        const { websiteUrl, appName, minSize, maxSize } = req.body;
-        
+        const {
+            websiteUrl,
+            appName,
+            minSize,
+            maxSize,
+            packageName,
+            versionName,
+            versionCode,
+            domainApi
+        } = req.body;
+
         // 验证输入
         if (!websiteUrl || !appName || !req.files.icon || !req.files.splash) {
             return res.status(400).json({ error: '缺少必要的参数' });
         }
-        
+
+        // 验证包名格式（如果提供了）
+        if (packageName && !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(packageName)) {
+            return res.status(400).json({ error: '包名格式不正确' });
+        }
+
         // 生成任务ID
         const jobId = uuidv4();
-        
+
         // 创建任务
         const job = {
             id: jobId,
@@ -87,6 +101,10 @@ app.post('/api/generate', upload.fields([
             splashPath: req.files.splash[0].path,
             minSize: parseInt(minSize) || 10,
             maxSize: parseInt(maxSize) || 15,
+            packageName: packageName || null,  // 自定义包名
+            versionName: versionName || '1.0.0',  // 版本名
+            versionCode: parseInt(versionCode) || 1,  // 版本代码
+            domainApi: domainApi || null,  // 域名API
             createdAt: new Date()
         };
         
@@ -186,6 +204,10 @@ async function startBuild(jobId) {
             splashPath: job.splashPath,
             minSize: job.minSize,
             maxSize: job.maxSize,
+            packageName: job.packageName,
+            versionName: job.versionName,
+            versionCode: job.versionCode,
+            domainApi: job.domainApi,
             onProgress: (progress, message) => {
                 updateJobStatus(jobId, 'building', progress, message);
             }

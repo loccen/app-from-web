@@ -74,6 +74,51 @@
               />
               <small class="hint">将显示在手机桌面的应用名称</small>
             </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="package-name">
+                  <span class="label-text">包名</span>
+                  <span class="optional">(可选)</span>
+                </label>
+                <input
+                  type="text"
+                  id="package-name"
+                  name="packageName"
+                  placeholder="com.example.myapp"
+                />
+                <small class="hint">Android应用唯一标识，留空自动生成</small>
+              </div>
+
+              <div class="form-group">
+                <label for="version-name">
+                  <span class="label-text">版本名称</span>
+                  <span class="optional">(可选)</span>
+                </label>
+                <input
+                  type="text"
+                  id="version-name"
+                  name="versionName"
+                  placeholder="1.0.0"
+                />
+                <small class="hint">显示给用户的版本号，默认1.0.0</small>
+              </div>
+
+              <div class="form-group">
+                <label for="version-code">
+                  <span class="label-text">版本代码</span>
+                  <span class="optional">(可选)</span>
+                </label>
+                <input
+                  type="number"
+                  id="version-code"
+                  name="versionCode"
+                  placeholder="1"
+                  min="1"
+                />
+                <small class="hint">内部版本号，更新时需递增</small>
+              </div>
+            </div>
           </section>
 
           <!-- 应用资源 -->
@@ -193,6 +238,41 @@
               <small class="hint"
                 >设置APK安装包的大小范围，系统会自动填充到指定大小</small
               >
+            </div>
+          </section>
+
+          <!-- 高级配置 -->
+          <section class="form-section collapsible">
+            <h2 class="section-title section-toggle" id="advanced-toggle">
+              <span class="step-badge">4</span>
+              高级配置
+              <span class="toggle-icon">▼</span>
+            </h2>
+
+            <div class="advanced-content" id="advanced-content" style="display: none;">
+              <div class="form-group">
+                <label for="domain-api">
+                  <span class="label-text">域名配置API</span>
+                  <span class="optional">(可选)</span>
+                </label>
+                <input
+                  type="url"
+                  id="domain-api"
+                  name="domainApi"
+                  placeholder="https://your-server.com/api/get-domain"
+                />
+                <small class="hint">
+                  应用启动时会调用此API获取最新域名。<strong>留空则直接使用上方填写的网站网址。</strong>
+                </small>
+                <div class="api-format-hint">
+                  <strong>API返回格式要求：</strong>
+                  <pre><code>{
+  "url": "https://new-domain.com",
+  "code": 0
+}</code></pre>
+                  <small>返回JSON格式，<code>url</code>字段为目标网址。获取失败时使用缓存或默认网址。</small>
+                </div>
+              </div>
             </div>
           </section>
 

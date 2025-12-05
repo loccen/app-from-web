@@ -12,36 +12,53 @@
 
 ## 🚀 快速开始
 
-### 环境要求
+### 方式一: Docker 部署 (推荐)
 
-- Node.js 14+
-- (可选) Docker - 用于实际 APK 构建
-- (可选) Android SDK - 本地构建需要
-
-### 安装步骤
-
-1. **克隆项目**
+这是生产环境推荐的部署方式，可以真实构建 APK。
 
 ```bash
+# 1. 克隆项目
 git clone <repository-url>
 cd app-from-web
+
+# 2. 构建并启动所有服务
+docker-compose build
+docker-compose up -d
+
+# 3. 访问
+# 前端界面: http://localhost
+# API 服务: http://localhost:3000
 ```
 
-2. **安装后端依赖**
+### 方式二: 本地开发模式
+
+适合开发调试，使用模拟 APK 生成。
 
 ```bash
+# 1. 克隆项目
+git clone <repository-url>
+cd app-from-web
+
+# 2. 安装依赖
 cd backend
 npm install
+
+# 3. 启动服务 (模拟模式)
+BUILD_MODE=mock npm start
+
+# 4. 访问 http://localhost:3000
 ```
 
-3. **启动服务**
+### 环境要求
 
-```bash
-npm start
-```
+**Docker 部署:**
+- Docker 20.10+
+- Docker Compose 2.0+
+- 4GB+ 内存
+- 10GB+ 磁盘空间
 
-4. **访问 Web 界面**
-   打开浏览器访问: http://localhost:3000
+**本地开发:**
+- Node.js 14+
 
 ## 📂 项目结构
 
@@ -188,31 +205,43 @@ GET /api/config/{appId}
 
 ## ⚠️ 注意事项
 
-1. **演示模式**: 当前版本生成的是模拟 APK,实际生产环境需要配置 Android SDK 和 Gradle
-2. **网站兼容性**: 部分网站可能有防嵌入策略(X-Frame-Options),无法在 WebView 中正常显示
-3. **网络权限**: 生成的 APK 需要网络权限才能访问网站
-4. **签名要求**: 正式发布需要使用密钥签名 APK
+1. **网站兼容性**: 部分网站可能有防嵌入策略(X-Frame-Options),无法在 WebView 中正常显示
+2. **网络权限**: 生成的 APK 需要网络权限才能访问网站
+3. **签名要求**: 正式发布需要使用密钥签名 APK
+4. **构建时间**: 首次构建需下载 SDK 依赖，约需 5-10 分钟
 
-## 🔨 实际构建配置
+## 🔨 Docker 构建说明
 
-### 使用 Docker 构建
+### 服务架构
 
-```bash
-# 构建Android SDK Docker镜像
-cd docker
-docker build -t android-builder .
-
-# 在容器中构建APK
-docker run -v $(pwd)/builds:/builds android-builder
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────────────┐
+│   Nginx     │────▶│   Backend   │────▶│  Android Builder    │
+│  (前端代理) │     │  (Node.js)  │     │  (Docker Container) │
+└─────────────┘     └─────────────┘     └─────────────────────┘
 ```
 
-### 本地构建要求
+### 构建模式
 
-1. 安装 Android SDK
-2. 安装 Gradle
-3. 配置环境变量:
-   - ANDROID_HOME
-   - JAVA_HOME
+| 模式 | 环境变量 | 说明 |
+|------|----------|------|
+| docker | BUILD_MODE=docker | 使用 Docker 真实构建 APK (默认) |
+| mock | BUILD_MODE=mock | 模拟构建，用于开发测试 |
+
+### 单独构建 Android SDK 镜像
+
+```bash
+cd docker/android-builder
+docker build -t webtoapp-android-builder .
+```
+
+### Android Builder 镜像包含
+
+- Ubuntu 22.04
+- OpenJDK 17
+- Android SDK 33
+- Build Tools 33.0.0
+- Gradle 7.5
 
 ## 🤝 贡献指南
 

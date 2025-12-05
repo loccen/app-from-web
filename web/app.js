@@ -117,6 +117,18 @@ function updateSizeDisplay() {
 sizeMinSlider.addEventListener("input", updateSizeDisplay);
 sizeMaxSlider.addEventListener("input", updateSizeDisplay);
 
+// ========== 高级配置折叠 ==========
+const advancedToggle = document.getElementById("advanced-toggle");
+const advancedContent = document.getElementById("advanced-content");
+
+if (advancedToggle && advancedContent) {
+  advancedToggle.addEventListener("click", () => {
+    const isExpanded = advancedContent.style.display !== "none";
+    advancedContent.style.display = isExpanded ? "none" : "block";
+    advancedToggle.classList.toggle("expanded", !isExpanded);
+  });
+}
+
 // ========== 表单提交 ==========
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -135,6 +147,18 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  // 获取可选字段
+  const packageName = document.getElementById("package-name").value.trim();
+  const versionName = document.getElementById("version-name").value.trim();
+  const versionCode = document.getElementById("version-code").value.trim();
+  const domainApi = document.getElementById("domain-api").value.trim();
+
+  // 验证包名格式（如果填写了）
+  if (packageName && !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(packageName)) {
+    showNotification("包名格式不正确，如: com.example.myapp", "error");
+    return;
+  }
+
   // 准备表单数据
   const formData = new FormData();
   formData.append("websiteUrl", websiteUrl);
@@ -143,6 +167,12 @@ form.addEventListener("submit", async (e) => {
   formData.append("splash", splashFile);
   formData.append("minSize", sizeMinSlider.value);
   formData.append("maxSize", sizeMaxSlider.value);
+
+  // 添加可选字段
+  if (packageName) formData.append("packageName", packageName);
+  if (versionName) formData.append("versionName", versionName);
+  if (versionCode) formData.append("versionCode", versionCode);
+  if (domainApi) formData.append("domainApi", domainApi);
 
   // 禁用提交按钮
   submitBtn.disabled = true;
